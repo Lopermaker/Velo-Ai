@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div id="mainpage" class="hide">
+        <div class="sidebar">
+            <div class="logo"><i class="fa-solid fa-bolt-lightning"></i> Velo</div>
+            <div class="newchat">
+                <button id="newbtn"><i class="fa-solid fa-plus"></i> New Chat</button>
+                <button id="tempbtn" class="temp-btn"><i class="fa-solid fa-ghost"></i> Temp Chat</button>
+            </div>
+            <div class="history" id="history">
+                <div id="history-list"></div>
+            </div>
+            <div class="user-profile">
+                    <div class="avatar" id="pfp-display"><i class="fa-solid fa-circle-user"></i></div>
+                    <div class="username" id="displayuser">User</div>
+                    <div class="profile-actions">
+                        <i class="fa-solid fa-gear" id="opensettings"></i>
+                        <i class="fa-solid fa-right-from-bracket" id="logout"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div id="renamemodal" class="modal hide">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Rename Chat</h2>
+                <i class="fa-solid fa-xmark" id="closerename"></i>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label>New Name</label>
+                    <input type="text" id="new-chat-name" placeholder="Chat Name">
+                </div>
+                <button id="saverename" class="savebtn">Save Name</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settingsmodal" class="modal hide">
+        <div class="modal-content settings-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <i class="fa-solid fa-xmark" id="closesettings"></i>
+            </div>
+            <div class="settings-layout">
+                <div class="settings-tabs">
+                    <div class="tab-btn active" data-tab="general"><i class="fa-solid fa-user-gear"></i> General</div>
+                    <div class="tab-btn" data-tab="appearance"><i class="fa-solid fa-palette"></i> Themes</div>
+                    <div class="tab-btn" data-tab="personality"><i class="fa-solid fa-brain"></i> AI Persona</div>
+                </div>
+                <div class="modal-body settings-body">
+                    <div id="tab-general" class="tab-content">
+                        <div class="setting-item">
+                            <label>Profile Picture</label>
+                            <div class="pfp-settings">
+                                <div class="pfp-preview-box" id="pfp-preview">
+                                    <i class="fa-solid fa-circle-user"></i>
+                                </div>
+                                <div class="pfp-upload-container">
+                                    <label for="pfp-input" class="pfp-label">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload
+                                    </label>
+                                    <input type="file" id="pfp-input" accept="image/*" class="hide">
+                                </div>
+                            </div>
+                            <p class="pfp-info">Max size: 500x500px</p>
+                        </div>
+                    </div>
+
+                    <div id="tab-appearance" class="tab-content hide">
+                        <div class="setting-item">
+                            <label>Choose Theme</label>
+                            <div class="theme-grid">
+                                <div class="theme-opt active" data-theme="default">Default Blue</div>
+                                <div class="theme-opt" data-theme="midnight">Midnight Purple</div>
+                                <div class="theme-opt" data-theme="emerald">Emerald Green</div>
+                                <div class="theme-opt" data-theme="sunset">Sunset Red</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-personality" class="tab-content hide">
+                        <div class="setting-item">
+                            <label>AI Personality & Instructions</label>
+                            <textarea id="ai-persona" class="persona-input" placeholder="Example: You are a professional coder who is very brief and uses technical terms..."></textarea>
+                            <p class="pfp-info">Tell Velo how to behave and speak.</p>
+                        </div>
+                    </div>
+                    
+                    <button id="savesettings" class="savebtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <div id="delmodal" class="modal hide">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Delete Chat?</h2>
+                <i class="fa-solid fa-xmark" id="closedel"></i>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1.5rem; opacity: 0.8;">Are you sure you want to delete this chat session? This cannot be undone.</p>
+                <div style="display: flex; gap: 10px;">
+                    <button id="canceldel" class="cancel-btn" style="flex: 1;">Cancel</button>
+                    <button id="confirmdel" class="savebtn" style="flex: 1; margin-top: 0; background: var(--accent); color: #fff;">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="logoutmodal" class="modal hide">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Logout?</h2>
+                <i class="fa-solid fa-xmark" id="closelogout"></i>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1.5rem; opacity: 0.8;">Are you sure you want to logout? You will need to login again to access your chats.</p>
+                <div style="display: flex; gap: 10px;">
+                    <button id="contlogout" class="cancel-btn" style="flex: 1;">Stay</button>
+                    <button id="confirmlogout" class="savebtn" style="flex: 1; margin-top: 0; background: var(--accent); color: #fff;">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <main class="chat-container">
+            <div id="chatlog" class="chatlog">
+                <div class="welcome">
+                    <h1>How can I help you today?</h1>
+                </div>
+            </div>
+            
+            <div class="input-area">
+                <div class="input-container">
+                    <textarea id="ai-input" placeholder="Message AI..."></textarea>
+                    <button id="sendbtn"><i class="fa-solid fa-arrow-up"></i></button>
+                </div>
+                <p class="disclaimer">AI can make mistakes. Check important info.</p>
+            </div>
+        </main>
+    </div>
+
+    <section id="auth" class="authsection">
+        <div id="loader" class="loader-overlay hide">
+            <div class="loader"></div>
+        </div>
+        <div class="authcontainer" id="signupbox">
+            <h2>Sign Up</h2>
+            <div class="inputwrap">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="user" placeholder="Username (max 10)" maxlength="10">
+            </div>
+            <div class="inputwrap">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="pass" placeholder="Password (10+ chars)">
+                <i class="fa-solid fa-eye eye" id="eye1"></i>
+            </div>
+            <button id="signupbtn">Create Account</button>
+            <p>Already have an account? <span id="tologin">Login</span></p>
+        </div>
+
+        <div class="authcontainer hide" id="loginbox">
+            <h2>Login</h2>
+            <div class="inputwrap">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="luser" placeholder="Username" maxlength="10">
+            </div>
+            <div class="inputwrap">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="lpass" placeholder="Password">
+                <i class="fa-solid fa-eye eye" id="eye2"></i>
+            </div>
+            <button id="loginbtn">Login</button>
+            <p>Don't have an account? <span id="tosignup">Sign Up</span></p>
+        </div>
+
+        <div id="msg" class="msg"></div>
+    </section>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
